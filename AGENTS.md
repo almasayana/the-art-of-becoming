@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All copy and EN/RU/KK translations live in `src/content/site.ts`; components only render it. Why: content arrives later and must not touch layout code.
+- The site must stay fully static: `/` is prerendered (vite.config.ts), deploy by uploading `dist/client/`. No backend, server functions or paid APIs. Why: hosted on InfinityFree.
+- Never invent personal facts, photos or links; leave the "pending" placeholder until the owner supplies them.
