@@ -1,3 +1,6 @@
+import portraitSmall from "@/assets/ayana-portrait-640.webp.asset.json";
+import portraitLarge from "@/assets/ayana-portrait-960.webp.asset.json";
+
 // All copy lives here, separate from presentation. RU/KK are drafts until the owner confirms them.
 export type Lang = "en" | "ru" | "kk";
 export const LANGS: Lang[] = ["en", "ru", "kk"];
@@ -5,8 +8,16 @@ export const LANGS: Lang[] = ["en", "ru", "kk"];
 type T = Record<Lang, string>;
 const same = (s: string): T => ({ en: s, ru: s, kk: s });
 
-// Set to an image URL once the owner uploads her real photograph. Null hides the portrait area.
-export const portrait: { src: string; alt: T } | null = null;
+// The owner's photograph is used only in the hero.
+export const portrait = {
+  src: portraitLarge.url,
+  srcSet: `${portraitSmall.url} 640w, ${portraitLarge.url} 960w`,
+  alt: {
+    en: "Almas Ayana outdoors on a sunny day",
+    ru: "Алмас Аяна на улице в солнечный день",
+    kk: "Алмас Аяна күншуақ күні сыртта",
+  },
+};
 
 export const GITHUB = "https://github.com/almasayana";
 
@@ -66,7 +77,7 @@ export const chapters: Chapter[] = [
   { id: "experiments", no: "04", title: { en: "The Experiments", ru: "Эксперименты", kk: "Эксперименттер" },
     logline: { en: "Academic projects, on screen.", ru: "Учебные проекты на экране.", kk: "Оқу жобалары экранда." }, keywords: "projects libroshare university system github" },
   { id: "beyond", no: "05", title: { en: "Beyond the Frame", ru: "За кадром", kk: "Кадрдан тыс" },
-    logline: { en: "Interests and volunteering.", ru: "Интересы и волонтёрство.", kk: "Қызығушылықтар және волонтерлік." }, keywords: "interests hobbies volunteering mentorship sports literature" },
+    logline: { en: "Interests and volunteering.", ru: "Интересы и волонтёрство.", kk: "Қызығушылықтар және волонтерлік." }, keywords: "interests hobbies volunteering mentorship movement balance yoga pilates literature" },
   { id: "unwritten", no: "06", title: { en: "The Unwritten Chapter", ru: "Ненаписанная глава", kk: "Жазылмаған тарау" },
     logline: { en: "What comes next.", ru: "Что дальше.", kk: "Алда не бар." }, keywords: "future plans goals data science ai masters" },
   { id: "credits", no: "07", title: { en: "End Credits", ru: "Финальные титры", kk: "Соңғы титрлар" },
@@ -143,13 +154,29 @@ export const projects = [
 
 export const interests = [
   { id: "creativity", title: { en: "Creativity", ru: "Творчество", kk: "Шығармашылық" },
-    text: { en: "Making things that did not exist before — ideas, designs and small experiments.", ru: "Создавать то, чего раньше не было, — идеи, образы и небольшие эксперименты.", kk: "Бұрын болмаған нәрсені жасау — идеялар, бейнелер және шағын эксперименттер." } },
+    text: {
+      en: "I enjoy drawing, knitting and exploring different forms of hands-on creativity. It's my way of slowing down, expressing myself and enjoying the process of creating something.",
+      ru: "Мне нравится рисовать, вязать и пробовать разные виды ручного творчества. Для меня это способ замедлиться, выразить себя и насладиться процессом создания чего-то нового.",
+      kk: "Мен сурет салуды, тоқуды және қолмен жасалатын шығармашылықтың әртүрлі түрлерін ұнатамын. Бұл — бәсеңдеп, өзімді көрсетіп, бірнәрсе жасау процесінен ләззат алудың менің жолым.",
+    } },
   { id: "literature", title: { en: "Literature", ru: "Литература", kk: "Әдебиет" },
-    text: { en: "Books as a way to live other lives and see the world through other eyes.", ru: "Книги как способ прожить другие жизни и увидеть мир чужими глазами.", kk: "Кітап — басқа өмірлерді сүріп, әлемді өзгенің көзімен көру жолы." } },
+    text: {
+      en: "I enjoy discovering different perspectives through literature, exploring complex characters and finding meaning between the lines.",
+      ru: "Мне нравится открывать для себя разные взгляды через литературу, исследовать сложных персонажей и находить смысл между строк.",
+      kk: "Мен әдебиет арқылы әртүрлі көзқарастарды танып, күрделі кейіпкерлерді зерттеп, жолдар арасындағы мағынаны тапқанды ұнатамын.",
+    } },
   { id: "languages", title: { en: "Language Learning", ru: "Изучение языков", kk: "Тіл үйрену" },
-    text: { en: "Every new language opens another way of thinking.", ru: "Каждый новый язык открывает новый способ мышления.", kk: "Әр жаңа тіл ойлаудың жаңа жолын ашады." } },
-  { id: "sports", title: { en: "Sports", ru: "Спорт", kk: "Спорт" },
-    text: { en: "Movement, discipline and the energy to keep going.", ru: "Движение, дисциплина и энергия идти дальше.", kk: "Қозғалыс, тәртіп және алға жүру қуаты." } },
+    text: {
+      en: "For me, learning languages is a way to discover new cultures, connect with people and see the world from different perspectives.",
+      ru: "Для меня изучение языков — это способ открывать новые культуры, находить общий язык с людьми и смотреть на мир с разных точек зрения.",
+      kk: "Мен үшін тіл үйрену — жаңа мәдениеттерді тану, адамдармен байланыс орнату және әлемге әртүрлі көзқараспен қараудың жолы.",
+    } },
+  { id: "movement", title: { en: "Movement & Balance", ru: "Движение и баланс", kk: "Қозғалыс және тепе-теңдік" },
+    text: {
+      en: "I enjoy staying active through yoga and Pilates, finding balance between physical activity, mental well-being and everyday life.",
+      ru: "Мне нравится оставаться активной благодаря йоге и пилатесу и находить баланс между физической активностью, душевным благополучием и повседневной жизнью.",
+      kk: "Мен йога мен пилатес арқылы белсенді болуды ұнатамын, физикалық белсенділік, психикалық әл-ауқат және күнделікті өмір арасындағы тепе-теңдікті табамын.",
+    } },
 ] as const;
 
 export const service = [

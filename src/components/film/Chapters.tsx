@@ -11,12 +11,11 @@ export function Hero() {
     <section id="top" className="relative min-h-svh overflow-hidden bg-background pt-24">
       <div className="absolute inset-x-0 top-14 h-[5vh] bg-ink animate-iris" aria-hidden />
       <div className="absolute inset-x-0 bottom-0 h-[5vh] bg-ink animate-iris" aria-hidden />
-      {/* Lines live in the upper-right band only, clear of the headline */}
-      <Artwork className="pointer-events-none absolute right-[-15%] top-[8%] w-[90%] opacity-60 md:right-[-4%] md:top-[6%] md:w-[48%] md:opacity-90" />
-      <div className="relative z-10 grid min-h-[calc(100svh-6rem)] items-end gap-10 px-6 pb-[12vh] md:grid-cols-12 md:px-16 lg:pr-28">
-        <div className={portrait ? "md:col-span-8" : "md:col-span-12"}>
+      <Artwork className="pointer-events-none absolute right-[-15%] top-[8%] w-[90%] opacity-40 md:right-[-4%] md:top-[6%] md:w-[48%] md:opacity-60" />
+      <div className="relative z-10 grid min-h-[calc(100svh-6rem)] items-center gap-12 px-6 pb-[10vh] md:grid-cols-12 md:items-end md:px-16 lg:pr-28">
+        <div className="md:col-span-7">
           <p className={`animate-rise ${kicker} text-muted-foreground`} style={{ animationDelay: ".6s" }}>{t(ui.name)} · {t(ui.reel)}</p>
-          <h1 className="mt-6 max-w-[12ch] text-[clamp(3.25rem,10vw,10rem)] leading-[0.88]">
+          <h1 className="mt-6 max-w-[12ch] text-[clamp(3.25rem,9vw,9rem)] leading-[0.88]">
             {t(ui.title).split(" ").map((w, i) => (
               <span key={i} className={`inline-block animate-rise mr-[0.22em] ${i === 1 ? "italic text-primary" : ""}`} style={{ animationDelay: `${1 + i * 0.25}s` }}>{w}</span>
             ))}
@@ -28,12 +27,25 @@ export function Hero() {
             </a>
           </div>
         </div>
-        {portrait && (
-          <figure className="animate-rise md:col-span-4" style={{ animationDelay: "1.8s" }}>
-            <div className="aspect-[3/4] overflow-hidden bg-ink"><img src={portrait.src} alt={t(portrait.alt)} className="size-full object-cover grayscale-[30%]" /></div>
-            <figcaption className={`${kicker} mt-3 text-muted-foreground`}>{t(ui.name)}</figcaption>
-          </figure>
-        )}
+        <figure className="animate-rise w-[min(82vw,22rem)] justify-self-end md:col-span-4 md:col-start-9 md:w-full md:translate-y-10" style={{ animationDelay: "1.8s" }}>
+          <div className="relative mr-3 mt-3">
+            <div aria-hidden className="absolute -right-3 -top-3 size-full border border-primary" />
+            <div className="relative aspect-[3/4] overflow-hidden bg-taupe">
+              <img
+                src={portrait.src}
+                srcSet={portrait.srcSet}
+                sizes="(min-width: 768px) 33vw, 82vw"
+                width="960"
+                height="960"
+                alt={t(portrait.alt)}
+                fetchPriority="high"
+                decoding="async"
+                className="size-full object-cover object-[40%_center] grayscale sepia-[0.12] contrast-[0.96]"
+              />
+            </div>
+          </div>
+          <figcaption className={`${kicker} mt-5 text-muted-foreground`}>{t(ui.name)}</figcaption>
+        </figure>
       </div>
     </section>
   );
@@ -111,7 +123,6 @@ function OpeningScene() {
           <div className="grid grid-cols-[minmax(0,1fr)_40%] items-center gap-4 p-6">
             <p aria-live="polite" className="font-serif text-xl italic">{t(p.text)}</p>
             <div className="relative aspect-square">
-              {portrait && <img src={portrait.src} alt="" className="absolute inset-0 size-full object-cover opacity-40 mix-blend-luminosity" />}
               <div className="relative size-full"><PerspectiveArt mode={mode} /></div>
             </div>
           </div>
@@ -289,14 +300,63 @@ function ProjectView({ id, onClose }: { id: string | null; onClose: () => void }
 }
 
 /* 05 — filmstrip */
-function InterestArt({ id }: { id: string }) {
-  const s = { fill: "none", stroke: "var(--ivory)", strokeWidth: 1 };
+function InterestArt({ id, active }: { id: string; active: boolean }) {
+  const line = "var(--ivory)";
+  const accent = active ? "var(--taupe)" : "var(--burgundy)";
+  const draw = active ? "draw-line" : "";
+  const flow = active ? "animate-flow" : "";
+  const drift = active ? "animate-drift" : "";
   return (
-    <svg viewBox="0 0 100 100" className="size-full" aria-hidden>
-      {id === "creativity" && <><circle cx="50" cy="50" r="28" {...s} /><path d="M22 50 Q50 10 78 50 Q50 90 22 50" {...s} /><circle cx="50" cy="50" r="6" fill="var(--burgundy)" /></>}
-      {id === "literature" && <><path d="M50 78 L18 72 L18 26 L50 32 Z M50 78 L82 72 L82 26 L50 32 Z" {...s} />{[0, 1, 2].map((i) => <line key={i} x1="24" x2="44" y1={40 + i * 9} y2={42 + i * 9} {...s} strokeWidth={0.5} />)}<path d="M50 32 L50 78" stroke="var(--burgundy)" strokeWidth="2" /></>}
-      {id === "languages" && <><text x="28" y="48" fontSize="22" fontFamily="var(--font-serif)" fill="var(--ivory)">A</text><text x="50" y="62" fontSize="22" fontFamily="var(--font-serif)" fill="var(--burgundy)">Я</text><text x="36" y="80" fontSize="22" fontFamily="var(--font-serif)" fontStyle="italic" fill="var(--ivory)">Ә</text><circle cx="50" cy="55" r="34" {...s} strokeWidth={0.5} /></>}
-      {id === "sports" && <><path d="M15 70 Q35 30 50 50 T85 30" {...s} /><circle cx="85" cy="30" r="5" fill="var(--burgundy)" /><path d="M15 80 L85 80" {...s} strokeWidth={0.5} /></>}
+    <svg viewBox="0 0 200 160" className="size-full" aria-hidden>
+      {id === "creativity" && (
+        <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 115 C42 76, 66 146, 96 105 S150 77, 187 116" stroke={line} strokeWidth="1.4" pathLength="1" className={draw} />
+          <path d="M9 130 C48 98, 58 154, 105 124 S151 101, 190 136" stroke={accent} strokeWidth="2" pathLength="1" className={draw} style={{ animationDelay: ".2s" }} />
+          <path d="M26 143 C51 115, 86 156, 116 133 S163 121, 177 147" stroke={line} strokeWidth="0.7" className={flow} />
+          <g className={drift}>
+            <g transform="rotate(-28 135 52)">
+              <path d="M77 48 L158 48 L176 56 L158 64 L77 64 Z" stroke={line} strokeWidth="1.2" pathLength="1" className={draw} />
+              <path d="M158 48 L176 56 L158 64" fill={accent} stroke={line} strokeWidth="1" />
+              <path d="M89 48 L89 64 M98 48 L98 64" stroke={line} strokeWidth="0.7" />
+            </g>
+          </g>
+          <path d="M20 88 C45 60, 60 86, 80 62" stroke={accent} strokeWidth="1.2" pathLength="1" className={draw} style={{ animationDelay: ".4s" }} />
+        </g>
+      )}
+      {id === "literature" && (
+        <g fill="none" stroke={line} strokeLinejoin="round">
+          <path d="M100 137 L29 122 L29 37 L100 51 Z M100 137 L171 122 L171 37 L100 51 Z" strokeWidth="1.2" pathLength="1" className={draw} />
+          <path d="M100 51 L100 137" stroke={accent} strokeWidth="2" />
+          {[0, 1, 2, 3].map((i) => <path key={i} d={`M40 ${59 + i * 14} L87 ${68 + i * 14}`} strokeWidth="0.6" opacity=".65" />)}
+          <g className={active ? "animate-page" : ""} style={{ transformOrigin: "100px 90px", transformBox: "view-box" }}>
+            <path d="M100 132 L158 120 L158 47 L100 57 Z" fill={accent} fillOpacity=".22" strokeWidth="0.9" />
+            <path d="M111 68 L147 61 M111 82 L147 75 M111 96 L141 90" strokeWidth="0.6" opacity=".75" />
+          </g>
+          <path d="M22 145 Q100 158 178 145" stroke={accent} strokeWidth="1" className={flow} />
+        </g>
+      )}
+      {id === "languages" && (
+        <g>
+          <ellipse cx="100" cy="80" rx="82" ry="61" fill="none" stroke={line} strokeWidth="0.8" pathLength="1" className={draw} />
+          <ellipse cx="100" cy="80" rx="62" ry="43" fill="none" stroke={accent} strokeWidth="0.8" strokeDasharray="2 5" className={flow} />
+          <g className={drift} fontFamily="var(--font-serif)">
+            <text x="42" y="77" fontSize="55" fill={line}>A</text>
+            <text x="105" y="70" fontSize="45" fill={accent}>Я</text>
+            <text x="79" y="123" fontSize="49" fontStyle="italic" fill={line}>Ә</text>
+            <text x="137" y="119" fontSize="24" fontStyle="italic" fill={line} opacity=".75">a</text>
+          </g>
+        </g>
+      )}
+      {id === "movement" && (
+        <g fill="none" strokeLinecap="round">
+          <path d="M8 103 C39 30, 65 146, 101 79 S153 27, 192 83" stroke={line} strokeWidth="1.3" pathLength="1" className={draw} />
+          <path d="M12 124 C50 82, 70 139, 104 111 S155 65, 188 112" stroke={accent} strokeWidth="2" className={flow} />
+          <path d="M28 55 C65 10, 120 21, 151 54 C177 82, 153 130, 107 141" stroke={line} strokeWidth="0.7" opacity=".7" pathLength="1" className={draw} style={{ animationDelay: ".25s" }} />
+          <circle cx="103" cy="80" r="10" stroke={line} strokeWidth="1" />
+          <circle cx="103" cy="80" r="3.5" fill={accent} stroke="none" className={active ? "animate-pulse-node" : ""} />
+          <path d="M42 150 L158 150" stroke={line} strokeWidth="0.6" opacity=".6" />
+        </g>
+      )}
     </svg>
   );
 }
@@ -305,20 +365,34 @@ function Beyond() {
   const t = useT();
   const [sel, setSel] = useState<string>(interests[0].id);
   const cur = interests.find((x) => x.id === sel)!;
+  const selectedIndex = interests.findIndex((x) => x.id === sel);
   return (
     <div>
-      <div role="group" aria-label={t(ui.frames)} className="flex gap-1 overflow-x-auto bg-ink p-3 [scrollbar-width:none]">
-        {interests.map((f, i) => (
-          <button key={f.id} onClick={() => setSel(f.id)} aria-pressed={sel === f.id}
-            className={`relative flex aspect-[4/3] min-w-[10rem] flex-1 flex-col justify-end border-y-[6px] border-dashed border-ivory/30 p-3 text-left text-ivory transition-colors ${sel === f.id ? "bg-burgundy" : "bg-ink hover:bg-ivory/10"}`}>
-            <span className="absolute left-3 top-2 font-serif text-xs text-ivory/70">{String(i + 1).padStart(2, "0")}</span>
-            <span className="font-serif text-lg italic md:text-2xl">{t(f.title)}</span>
-          </button>
-        ))}
+      <div role="group" aria-label={t(ui.frames)} className="flex gap-2 overflow-x-auto border-y-[10px] border-dashed border-ivory/25 bg-ink p-3 [scrollbar-width:none] md:gap-3 md:p-4">
+        {interests.map((f, i) => {
+          const active = sel === f.id;
+          return (
+            <button key={f.id} id={`interest-${f.id}`} onClick={() => setSel(f.id)} aria-pressed={active} aria-controls="interest-panel"
+              className={`group relative flex aspect-[4/5] min-w-[15rem] flex-1 flex-col overflow-hidden border p-4 text-left text-ivory transition-colors duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ivory sm:min-w-[16rem] ${active ? "border-burgundy bg-burgundy" : "border-ivory/20 bg-ink hover:bg-ivory/10"}`}>
+              <span className={`relative z-10 flex justify-between ${kicker} text-ivory/75`}><span>{t(ui.chapter)} 05</span><span>{String(i + 1).padStart(2, "0")}</span></span>
+              <span className="relative mt-5 block flex-1 transition-transform duration-700 group-hover:scale-[1.04]" aria-hidden>
+                <InterestArt id={f.id} active={active} />
+              </span>
+              <span className="relative z-10 mt-4 block min-h-[2.4em] border-t border-ivory/30 pt-3 font-serif text-2xl italic leading-tight md:text-3xl">{t(f.title)}</span>
+            </button>
+          );
+        })}
       </div>
-      <div aria-live="polite" className="grid items-center gap-6 bg-ink p-6 text-ivory sm:grid-cols-[10rem_minmax(0,1fr)] md:p-10">
-        <div key={sel} className="animate-rise aspect-square w-32 sm:w-40"><InterestArt id={sel} /></div>
-        <div><h3 className="font-serif text-3xl">{t(cur.title)}</h3><p className="mt-3 text-lg text-ivory/85">{t(cur.text)}</p></div>
+      <div id="interest-panel" role="region" aria-live="polite" aria-labelledby={`interest-${cur.id}`} className="grid border-x border-b border-ink bg-ink md:grid-cols-[minmax(18rem,42%)_minmax(0,1fr)]">
+        <div className="relative min-h-[19rem] overflow-hidden bg-burgundy p-8 text-ivory md:min-h-[25rem] md:p-12">
+          <span aria-hidden className="absolute -bottom-8 -right-2 font-serif text-[12rem] italic leading-none text-ivory/10">{String(selectedIndex + 1).padStart(2, "0")}</span>
+          <div key={sel} className="animate-rise relative mx-auto aspect-[5/4] max-w-md"><InterestArt id={sel} active /></div>
+        </div>
+        <div key={sel} className="animate-rise flex flex-col justify-center bg-background p-6 text-foreground md:p-12">
+          <p className={`${kicker} text-primary`}>{t(ui.frames)} · {String(selectedIndex + 1).padStart(2, "0")} / {String(interests.length).padStart(2, "0")}</p>
+          <h3 className="mt-5 font-serif text-4xl md:text-5xl">{t(cur.title)}</h3>
+          <p className="mt-5 max-w-[38rem] text-lg leading-relaxed text-muted-foreground">{t(cur.text)}</p>
+        </div>
       </div>
       <h3 className={`${kicker} mt-16 text-muted-foreground`}>{t(ui.behind)}</h3>
       <div className="mt-6 grid gap-10 md:grid-cols-2">
