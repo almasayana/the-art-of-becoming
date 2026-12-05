@@ -32,4 +32,4 @@ use the editor.
 ## Project rules
 - All copy and EN/RU/KK translations live in `src/content/site.ts`; components only render it. Why: content arrives later and must not touch layout code.
 - The site must stay fully static: `/` is prerendered (vite.config.ts), deploy by uploading `dist/client/`. No backend, server functions or paid APIs. Why: hosted on InfinityFree.
-- Never invent personal facts, photos or links; leave the "pending" placeholder until the owner supplies them.
+- Never invent personal facts, photos or links. The hero portrait is `portrait` in site.ts; it stays null (area hidden) until the owner uploads her real photo. Why: no fake or stock portraits.

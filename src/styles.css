@@ -196,3 +196,10 @@
 @utility animate-iris { animation: iris 1.6s cubic-bezier(.7,0,.2,1) both; }
 @utility animate-drift { animation: drift 14s ease-in-out infinite; }
 @utility draw-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 3.2s cubic-bezier(.6,.1,.2,1) forwards; }
+@keyframes page-turn { 0%,100% { transform: rotateY(0deg); } 50% { transform: rotateY(-160deg); } }
+@keyframes pulse-node { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+@keyframes dash-flow { to { stroke-dashoffset: -20; } }
+@utility animate-page { transform-origin: 50% 50%; animation: page-turn 6s cubic-bezier(.6,0,.3,1) infinite; }
+@utility animate-pulse-node { animation: pulse-node 3s ease-in-out infinite; }
+@utility animate-flow { stroke-dasharray: 3 3; animation: dash-flow 1.6s linear infinite; }
+dialog.reel::backdrop { background: color-mix(in oklab, var(--ink) 85%, transparent); }

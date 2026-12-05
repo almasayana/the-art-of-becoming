@@ -34,13 +34,13 @@ export function Chrome() {
     <>
       <header className="fixed inset-x-0 top-0 z-40 bg-background/90 border-b border-border">
         <div className="h-px bg-primary origin-left" style={{ transform: `scaleX(${progress})` }} aria-hidden />
-        <nav aria-label="Main" className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-3 md:px-10">
+        <nav aria-label={t(ui.mainNav)} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-3 md:px-10">
           <a href="#top" className="min-w-0 truncate font-serif text-xl italic">{t(ui.name)}</a>
           <div className="flex items-center gap-3 md:gap-6 text-[11px] uppercase tracking-[0.25em]">
             <span className="hidden md:inline text-muted-foreground" aria-live="polite">
               {cur ? `${cur.no} — ${t(cur.title)}` : t(ui.reel)}
             </span>
-            <div role="group" aria-label="Language" className="flex">
+            <div role="group" aria-label={t(ui.language)} className="flex">
               {LANGS.map((l) => (
                 <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l}
                   className={`px-1.5 py-1 transition-colors ${lang === l ? "text-primary underline underline-offset-4" : "text-muted-foreground hover:text-foreground"}`}>
@@ -56,12 +56,12 @@ export function Chrome() {
       </header>
 
       {/* Side chapter rail: progress indicator */}
-      <ol aria-label="Chapter progress" className="fixed right-4 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-3 lg:flex">
+      <ol aria-label={t(ui.progressNav)} className="fixed right-3 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-3 bg-background/85 px-2 py-3 text-foreground lg:flex">
         {chapters.map((c) => (
           <li key={c.id}>
             <a href={`#${c.id}`} aria-current={active === c.id ? "step" : undefined} className="group flex items-center justify-end gap-3">
-              <span className={`text-[10px] tracking-[0.2em] uppercase transition-opacity ${active === c.id ? "opacity-100 text-primary" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"}`}>{t(c.title)}</span>
-              <span className={`block h-px transition-all ${active === c.id ? "w-10 bg-primary" : "w-4 bg-taupe"}`} />
+              <span className={`text-[10px] tracking-[0.2em] uppercase transition-opacity ${active === c.id ? "text-primary sr-only" : "sr-only"}`}>{t(c.title)}</span>
+              <span className={`block h-px transition-all ${active === c.id ? "w-10 bg-primary" : "w-4 bg-foreground/40"}`} />
               <span className="font-serif text-sm w-5">{c.no}</span>
             </a>
           </li>
@@ -95,25 +95,25 @@ function ChapterIndex({ onClose }: { onClose: () => void }) {
     <div role="dialog" aria-modal="true" aria-label={t(ui.index)} className="fixed inset-0 z-50 bg-ink text-ivory overflow-y-auto">
       <div className="mx-auto max-w-5xl px-6 py-10 md:py-16">
         <div className="flex items-start justify-between gap-6">
-          <p className="text-[11px] uppercase tracking-[0.3em] text-taupe">{t(ui.index)}</p>
-          <button onClick={onClose} className="text-[11px] uppercase tracking-[0.3em] text-taupe hover:text-ivory">Close ✕</button>
+          <p className="text-[11px] uppercase tracking-[0.3em] text-ivory/75">{t(ui.index)}</p>
+          <button onClick={onClose} className="text-[11px] uppercase tracking-[0.3em] text-ivory/80 hover:text-ivory">{t(ui.close)} ✕</button>
         </div>
         <label className="mt-10 block">
           <span className="sr-only">{t(ui.search)}</span>
           <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t(ui.search)}
-            className="w-full bg-transparent border-b border-taupe/50 pb-3 font-serif text-3xl md:text-5xl italic text-ivory placeholder:text-taupe/60 outline-hidden focus:border-ivory" />
+            className="w-full bg-transparent border-b border-taupe/50 pb-3 font-serif text-3xl md:text-5xl italic text-ivory placeholder:text-ivory/60 outline-hidden focus:border-ivory" />
         </label>
         <ul className="mt-10">
           {list.map((c) => (
             <li key={c.id} className="border-b border-taupe/20">
               <a href={`#${c.id}`} onClick={onClose} className="group grid grid-cols-[3rem_minmax(0,1fr)] md:grid-cols-[5rem_minmax(0,1fr)_auto] items-baseline gap-4 py-5">
-                <span className="font-serif text-taupe">{c.no}</span>
+                <span className="font-serif text-ivory/70">{c.no}</span>
                 <span className="font-serif text-3xl md:text-5xl transition-transform group-hover:translate-x-3 group-focus-visible:translate-x-3">{t(c.title)}</span>
-                <span className="hidden md:block text-sm text-taupe">{t(c.logline)}</span>
+                <span className="hidden md:block text-sm text-ivory/75">{t(c.logline)}</span>
               </a>
             </li>
           ))}
-          {list.length === 0 && <li className="py-8 text-taupe">{t(ui.noResults)}</li>}
+          {list.length === 0 && <li className="py-8 text-ivory/75">{t(ui.noResults)}</li>}
         </ul>
       </div>
     </div>
