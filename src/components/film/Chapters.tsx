@@ -32,7 +32,7 @@ export function Hero() {
 
 function Scene({ index, dark, children }: { index: number; dark?: boolean; children?: ReactNode }) {
   const t = useT();
-  const c = chapters[index];
+  const c = chapters[index]!;
   const flip = index % 2 === 1;
   return (
     <section id={c.id} aria-labelledby={`${c.id}-h`} className={`relative scroll-mt-16 px-6 py-28 md:px-16 md:py-40 ${dark ? "bg-ink text-ivory" : ""}`}>
@@ -46,12 +46,12 @@ function Scene({ index, dark, children }: { index: number; dark?: boolean; child
         </div>
         <span aria-hidden className={`hidden md:block font-serif text-[14rem] leading-none opacity-[0.08] md:col-span-4 ${flip ? "md:col-start-1 md:row-start-1 text-left" : "md:col-start-9 text-right"}`}>{c.no}</span>
       </div>
-      <div className="mt-16">{children ?? <Pending dark={dark} />}</div>
+      <div className="mt-16">{children ?? <Pending dark={dark ?? false} />}</div>
     </section>
   );
 }
 
-function Pending({ dark }: { dark?: boolean }) {
+function Pending({ dark = false }: { dark?: boolean }) {
   const t = useT();
   return (
     <p className={`max-w-md border-l-2 border-primary pl-5 text-sm ${dark ? "text-taupe" : "text-muted-foreground"} md:ml-[33%]`}>
