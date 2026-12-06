@@ -51,6 +51,7 @@ Start the development server:
 npm run dev
 ```
 
+
 ## Production Build
 
 From the project root, generate the prerendered production files:
@@ -59,32 +60,33 @@ From the project root, generate the prerendered production files:
 npm run build
 ```
 
-The exact static deployment directory is **`dist/client/`**. It contains
-`index.html`, bundled JavaScript and CSS in `assets/`, both optimized portrait
-WebPs in `assets/`, `favicon.ico`, and `robots.txt`. The build also generates
-server output in `dist/server/`; it is **not** needed for this single-page
-prerendered website and must not be uploaded to InfinityFree.
+The exact static deployment directory is **`.output/public/`**. It contains `index.html`, bundled JavaScript and CSS in `assets/`, both optimized portrait WebPs, `favicon.ico`, and `robots.txt`.
 
-Preview the production build locally:
+The build also generates server-side output, which is not required for this single-page prerendered website and must not be uploaded to InfinityFree.
+
+Preview the static production build locally:
 
 ```bash
-npm run preview
+npx serve .output/public
 ```
 
 ## Deployment
 
 The website is designed for static hosting on InfinityFree.
 
-1. Install dependencies with `npm install`, then run **`npm run build`**.
-2. Confirm `dist/client/index.html` and both `dist/client/assets/ayana-portrait-*.webp` files exist.
-3. Upload **the contents of `dist/client/`**, not the enclosing directory, to the domain's **`htdocs/`** directory using InfinityFree's file manager or FTP. Preserve the `assets/` folder and all filenames.
+1. Install dependencies with `npm install`, then run `npm run build`.
+2. Confirm that `.output/public/index.html` and both `.output/public/assets/ayana-portrait-*.webp` files exist.
+3. Upload the contents of `.output/public/`, not the enclosing directory, to the domain's `htdocs/` directory using InfinityFree's file manager or FTP. Preserve the `assets/` folder and all filenames. The generated `_headers` file is not required for InfinityFree.
 4. Remove any default hosting index page that would take precedence over `index.html`.
 5. Enable HTTPS for the domain and open its root URL. The site uses root-relative asset URLs, so deploy at the domain root, not a subfolder.
-6. Verify the portrait, seven chapter links, Chapter Index search, perspective controls, projects, filmstrip, envelopes, and EN/RU/KK switching. Refresh to check the remembered language.
+6. Verify the portrait, seven chapter links, Chapter Index search, perspective controls, projects, filmstrip, envelopes, and English, Russian and Kazakh language switching. Refresh to check the remembered language.
 
 No Node.js process, server output, database, or API is required on InfinityFree.
+
 Google Fonts remains an external stylesheet/font service; system fonts are the fallback when it is unavailable. GitHub links open external sites.
-The prerendered HTML uses English metadata; the document title and descriptions switch to the selected language after JavaScript runs. Social crawlers that do not run JavaScript see the English metadata.
+
+The prerendered HTML uses English metadata; the document title and description switch to the selected language after JavaScript runs. Social crawlers that do not run JavaScript see the English metadata.
+
 
 ## Tests
 
