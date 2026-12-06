@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode, type PointerEvent } from "
 import { chapters, graph, goals, GITHUB, interests, perspectives, portrait, projects, service, timeline, ui, type PerspectiveId } from "@/content/site";
 import { useT } from "./lang";
 import { Artwork } from "./Artwork";
+import { Button } from "@/components/ui/button";
 
 const kicker = "text-[11px] uppercase tracking-[0.35em]";
 
@@ -17,7 +18,7 @@ export function Hero() {
           <p className={`animate-rise ${kicker} text-muted-foreground`} style={{ animationDelay: ".6s" }}>{t(ui.name)} · {t(ui.reel)}</p>
           <h1 className="mt-6 max-w-[12ch] text-[clamp(3.25rem,9vw,9rem)] leading-[0.88]">
             {t(ui.title).split(" ").map((w, i) => (
-              <span key={i} className={`inline-block animate-rise mr-[0.22em] ${i === 1 ? "italic text-primary" : ""}`} style={{ animationDelay: `${1 + i * 0.25}s` }}>{w}</span>
+              <span key={i} className={`inline-block animate-rise ${i === 1 ? "italic text-primary" : ""}`} style={{ animationDelay: `${1 + i * 0.25}s` }}>{w}{i < t(ui.title).split(" ").length - 1 ? "\u00a0" : ""}</span>
             ))}
           </h1>
           <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
@@ -40,7 +41,7 @@ export function Hero() {
                 alt={t(portrait.alt)}
                 fetchPriority="high"
                 decoding="async"
-                className="size-full object-cover object-[40%_center] grayscale sepia-[0.12] contrast-[0.96]"
+                className="size-full object-cover object-[40%_center]"
               />
             </div>
           </div>
@@ -104,19 +105,32 @@ function PerspectiveArt({ mode }: { mode: PerspectiveId }) {
 function OpeningScene() {
   const t = useT();
   const [mode, setMode] = useState<PerspectiveId>("analyst");
-  const p = perspectives.find((x) => x.id === mode)!;
+  const p = perspectives.find((x) => x.id === mode);
+  const radioRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const panel = { analyst: "bg-ink text-ivory", creative: "bg-burgundy text-ivory", explorer: "bg-taupe text-ink" }[mode];
+  if (!p) return null;
   return (
     <div className="grid gap-12 md:grid-cols-12">
       <p className="font-serif text-2xl leading-snug md:col-span-7 md:text-3xl">{t(ui.intro)}</p>
       <div className="md:col-span-5">
         <h3 className={`${kicker} text-muted-foreground`}>{t(ui.perspective)}</h3>
         <div role="radiogroup" aria-label={t(ui.perspective)} className="mt-4 grid grid-cols-3 border border-foreground">
-          {perspectives.map((x) => (
-            <button key={x.id} role="radio" aria-checked={mode === x.id} onClick={() => setMode(x.id)}
+          {perspectives.map((x, index) => (
+            <Button variant="cinematic" size="cinematic" key={x.id} role="radio" aria-checked={mode === x.id} tabIndex={mode === x.id ? 0 : -1}
+              ref={(el) => { radioRefs.current[index] = el; }} onClick={() => setMode(x.id)}
+              onKeyDown={(event) => {
+                const offset = ["ArrowRight", "ArrowDown"].includes(event.key) ? 1 : ["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 0;
+                if (!offset && event.key !== "Home" && event.key !== "End") return;
+                event.preventDefault();
+                const next = event.key === "Home" ? 0 : event.key === "End" ? perspectives.length - 1 : (index + offset + perspectives.length) % perspectives.length;
+                const choice = perspectives[next];
+                if (!choice) return;
+                setMode(choice.id);
+                radioRefs.current[next]?.focus();
+              }}
               className={`px-2 py-3 font-serif text-base italic transition-colors md:text-lg ${mode === x.id ? "bg-foreground text-background" : "hover:bg-foreground/10"}`}>
               {t(x.title)}
-            </button>
+            </Button>
           ))}
         </div>
         <div className={`relative mt-4 overflow-hidden transition-colors duration-700 ${panel}`}>

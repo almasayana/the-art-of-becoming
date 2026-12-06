@@ -8,7 +8,7 @@ const paths = [
 ];
 export function Artwork({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 800 620" className={className} role="img" aria-label="Abstract flowing lines">
+    <svg viewBox="0 0 800 620" className={className} aria-hidden="true" focusable="false">
       <g className="animate-drift" fill="none" strokeLinecap="round">
         {paths.map((d, i) => (
           <path key={i} d={d} pathLength={1} className="draw-line"

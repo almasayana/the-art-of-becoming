@@ -21,6 +21,10 @@ The website must support English, Russian and Kazakh. No backend, authentication
 - Maintain consistent naming and formatting.
 - Preserve responsive layouts and keyboard accessibility.
 - Do not introduce unnecessary dependencies, fabricated information or exposed credentials.
+- Keep hero image variants in public/assets with root-relative URLs so the static hosting export contains the portrait.
+- Keep language validation and guarded browser storage in src/lib/language.ts so unavailable storage cannot break language switching.
+- Use the existing Radix dialog primitive for the Chapter Index so focus trapping and Escape handling remain accessible.
+- Keep prerendered metadata English and update it from the selected language after hydration; a single static document cannot vary by browser preference before JavaScript runs.
 
 ## Acceptance Criteria
 

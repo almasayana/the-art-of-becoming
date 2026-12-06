@@ -83,12 +83,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Almas Ayana — The Art of Becoming" },
       { name: "description", content: "The portfolio of Almas Ayana, Information Systems student at KBTU. A story still being written." },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "Almas Ayana" },
       { property: "og:title", content: "Almas Ayana — The Art of Becoming" },
       { property: "og:description", content: "The portfolio of Almas Ayana, Information Systems student at KBTU. A story still being written." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {

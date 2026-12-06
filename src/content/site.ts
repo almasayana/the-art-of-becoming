@@ -1,6 +1,3 @@
-import portraitSmall from "@/assets/ayana-portrait-640.webp.asset.json";
-import portraitLarge from "@/assets/ayana-portrait-960.webp.asset.json";
-
 // All copy lives here, separate from presentation. RU/KK are drafts until the owner confirms them.
 export type Lang = "en" | "ru" | "kk";
 export const LANGS: Lang[] = ["en", "ru", "kk"];
@@ -10,8 +7,8 @@ const same = (s: string): T => ({ en: s, ru: s, kk: s });
 
 // The owner's photograph is used only in the hero.
 export const portrait = {
-  src: portraitLarge.url,
-  srcSet: `${portraitSmall.url} 640w, ${portraitLarge.url} 960w`,
+  src: "/assets/ayana-portrait-960.webp",
+  srcSet: "/assets/ayana-portrait-640.webp 640w, /assets/ayana-portrait-960.webp 960w",
   alt: {
     en: "Almas Ayana outdoors on a sunny day",
     ru: "Алмас Аяна на улице в солнечный день",
@@ -20,6 +17,25 @@ export const portrait = {
 };
 
 export const GITHUB = "https://github.com/almasayana";
+
+export const metadata = {
+  title: {
+    en: "Almas Ayana — The Art of Becoming",
+    ru: "Алмас Аяна — Искусство становления",
+    kk: "Алмас Аяна — Қалыптасу өнері",
+  },
+  description: {
+    en: "Explore Almas Ayana's cinematic portfolio: Information Systems at KBTU, creative projects, interests and future aspirations.",
+    ru: "Кинематографическое портфолио Алмас Аяны: информационные системы в КБТУ, учебные проекты, интересы и планы на будущее.",
+    kk: "Алмас Аянаның кинематографиялық портфолиосы: ҚБТУ-дағы ақпараттық жүйелер, оқу жобалары, қызығушылықтар және болашақ мақсаттар.",
+  },
+};
+
+export const languageNames = {
+  en: { en: "English", ru: "Английский", kk: "Ағылшын тілі" },
+  ru: { en: "Russian", ru: "Русский", kk: "Орыс тілі" },
+  kk: { en: "Kazakh", ru: "Казахский", kk: "Қазақ тілі" },
+};
 
 export const ui = {
   name: { en: "Almas Ayana", ru: "Алмас Аяна", kk: "Алмас Аяна" },

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { chapters, LANGS, ui } from "@/content/site";
+import { chapters, LANGS, languageNames, ui } from "@/content/site";
 import { useLang, useT } from "./lang";
+import * as Dialog from "@radix-ui/react-dialog";
+import { Button } from "@/components/ui/button";
 
 export function useActiveChapter() {
   const [active, setActive] = useState<string>("");
@@ -28,10 +30,26 @@ export function Chrome() {
   const { lang, setLang } = useLang();
   const { active, progress } = useActiveChapter();
   const [open, setOpen] = useState(false);
+  const returnFocus = useRef<HTMLElement | null>(null);
+  const changeOpen = (next: boolean) => {
+    if (next && document.activeElement instanceof HTMLElement) returnFocus.current = document.activeElement;
+    setOpen(next);
+  };
+  useEffect(() => {
+    const shortcut = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (!open && document.activeElement instanceof HTMLElement) returnFocus.current = document.activeElement;
+        setOpen(!open);
+      }
+    };
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  }, [open]);
   const cur = chapters.find((c) => c.id === active);
 
   return (
-    <>
+    <Dialog.Root open={open} onOpenChange={changeOpen}>
       <header className="fixed inset-x-0 top-0 z-40 bg-background/90 border-b border-border">
         <div className="h-px bg-primary origin-left" style={{ transform: `scaleX(${progress})` }} aria-hidden />
         <nav aria-label={t(ui.mainNav)} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-3 md:px-10">
@@ -42,15 +60,15 @@ export function Chrome() {
             </span>
             <div role="group" aria-label={t(ui.language)} className="flex">
               {LANGS.map((l) => (
-                <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l}
+                <Button variant="cinematic" size="cinematic" key={l} onClick={() => setLang(l)} aria-pressed={lang === l} aria-label={t(languageNames[l])}
                   className={`px-1.5 py-1 transition-colors ${lang === l ? "text-primary underline underline-offset-4" : "text-muted-foreground hover:text-foreground"}`}>
                   {l.toUpperCase()}
-                </button>
+                </Button>
               ))}
             </div>
-            <button onClick={() => setOpen(true)} className="border border-foreground px-3 py-1.5 hover:bg-foreground hover:text-background transition-colors">
+            <Dialog.Trigger asChild><Button variant="cinematic" size="cinematic" className="border border-foreground px-3 py-1.5 hover:bg-foreground hover:text-background transition-colors">
               {t(ui.index)}
-            </button>
+            </Button></Dialog.Trigger>
           </div>
         </nav>
       </header>
@@ -68,22 +86,15 @@ export function Chrome() {
         ))}
       </ol>
 
-      {open && <ChapterIndex onClose={() => setOpen(false)} />}
-    </>
+      <ChapterIndex onClose={() => setOpen(false)} restoreFocus={() => returnFocus.current?.focus({ preventScroll: true })} />
+    </Dialog.Root>
   );
 }
 
-function ChapterIndex({ onClose }: { onClose: () => void }) {
+function ChapterIndex({ onClose, restoreFocus }: { onClose: () => void; restoreFocus: () => void }) {
   const t = useT();
   const [q, setQ] = useState("");
   const input = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    input.current?.focus();
-    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", k);
-    document.body.style.overflow = "hidden";
-    return () => { window.removeEventListener("keydown", k); document.body.style.overflow = ""; };
-  }, [onClose]);
   const list = useMemo(() => {
     const s = q.trim().toLowerCase();
     if (!s) return chapters;
@@ -92,11 +103,14 @@ function ChapterIndex({ onClose }: { onClose: () => void }) {
   }, [q]);
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={t(ui.index)} className="fixed inset-0 z-50 bg-ink text-ivory overflow-y-auto">
+    <Dialog.Portal>
+    <Dialog.Content aria-describedby={undefined} className="fixed inset-0 z-50 bg-ink text-ivory overflow-y-auto"
+      onOpenAutoFocus={(event) => { event.preventDefault(); setQ(""); input.current?.focus(); }}
+      onCloseAutoFocus={(event) => { event.preventDefault(); restoreFocus(); }}>
       <div className="mx-auto max-w-5xl px-6 py-10 md:py-16">
         <div className="flex items-start justify-between gap-6">
-          <p className="text-[11px] uppercase tracking-[0.3em] text-ivory/75">{t(ui.index)}</p>
-          <button onClick={onClose} className="text-[11px] uppercase tracking-[0.3em] text-ivory/80 hover:text-ivory">{t(ui.close)} ✕</button>
+          <Dialog.Title asChild><p className="text-[11px] uppercase tracking-[0.3em] text-ivory/75">{t(ui.index)}</p></Dialog.Title>
+          <Dialog.Close asChild><Button variant="cinematic" size="cinematic" className="text-[11px] uppercase tracking-[0.3em] text-ivory/80 hover:text-ivory">{t(ui.close)} <span aria-hidden>✕</span></Button></Dialog.Close>
         </div>
         <label className="mt-10 block">
           <span className="sr-only">{t(ui.search)}</span>
@@ -116,6 +130,7 @@ function ChapterIndex({ onClose }: { onClose: () => void }) {
           {list.length === 0 && <li className="py-8 text-ivory/75">{t(ui.noResults)}</li>}
         </ul>
       </div>
-    </div>
+    </Dialog.Content>
+    </Dialog.Portal>
   );
 }

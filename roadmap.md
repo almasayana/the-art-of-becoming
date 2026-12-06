@@ -1,6 +1,7 @@
-# Targeted improvements
+# Confirmed audit fixes
 
-- [x] Add the uploaded portrait only to the hero, with responsive optimized assets and natural monochrome treatment.
-- [x] Replace Chapter 05 interest copy in English, Russian and Kazakh; rename Sports to Movement & Balance.
-- [x] Rebuild the filmstrip frames with distinct animated SVG scenes and accessible selection behavior.
-- [x] Verify desktop/mobile interactions, reduced motion, tests, metadata and production build.
+- [ ] Replace the hero portrait with local, full-color optimized WebPs.
+- [ ] Guard language storage and localize metadata and accessibility labels.
+- [ ] Fix Chapter Index focus and keyboard controls, hero whitespace, decorative SVGs, and perspective keyboard navigation.
+- [ ] Remove unused template code and dependencies safely.
+- [ ] Verify automated tests, browser interactions, and static deployment output; update deployment instructions.
